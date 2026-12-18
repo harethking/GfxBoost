@@ -2,123 +2,168 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fillViewport="true"
     android:layoutDirection="rtl">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="14dp">
+        android:padding="16dp">
 
-        <TextView
+        <!-- الرأس -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="⚡ GFX بوستر"
-            android:textColor="#FFB300"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="12dp" />
+            android:gravity="center_vertical"
+            android:layout_marginBottom="14dp">
 
-        <!-- الصلاحية -->
-        <LinearLayout style="@style/Card">
-            <TextView style="@style/Title" android:text="الصلاحية" />
-            <TextView android:id="@+id/txtMode" style="@style/Hint" android:text="جاري الفحص..." />
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
-                <Button android:id="@+id/btnConnect" style="@style/Btn" android:text="ربط Shizuku / روت" />
-                <Button android:id="@+id/btnGetShizuku" style="@style/BtnOutline" android:text="تحميل Shizuku" />
-            </LinearLayout>
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="⚡ GFX بوستر"
+                android:textColor="#FFB300"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/chip_off"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="5dp"
+                android:text="● غير مربوط"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp" />
         </LinearLayout>
 
-        <!-- الجهاز -->
-        <LinearLayout style="@style/Card">
-            <TextView style="@style/Title" android:text="جهازك" />
-            <TextView android:id="@+id/txtDevice" style="@style/Hint" android:text="—" />
-            <TextView android:id="@+id/txtTemp" style="@style/Hint" android:layout_marginTop="4dp" android:text="الحرارة: —" />
-            <TextView android:id="@+id/txtRec" style="@style/Hint" android:layout_marginTop="6dp"
-                android:textColor="#FFD54F" android:text="الإعداد المقترح: —" />
-            <Button android:id="@+id/btnApplyRec" style="@style/Btn" android:layout_width="match_parent"
-                android:layout_weight="0" android:text="طبّق الإعداد المقترح" />
-        </LinearLayout>
-
-        <!-- اللعبة -->
-        <LinearLayout style="@style/Card">
-            <TextView style="@style/Title" android:text="نسخة اللعبة" />
-            <Spinner android:id="@+id/spGame" android:layout_width="match_parent" android:layout_height="48dp" />
-            <Button android:id="@+id/btnLaunch" style="@style/Btn" android:layout_width="match_parent" android:layout_weight="0" android:text="▶ تشغيل اللعبة" />
-        </LinearLayout>
-
-        <!-- الفريمات -->
-        <LinearLayout android:id="@+id/cardFps" style="@style/Card">
-            <TextView style="@style/Title" android:text="فتح الفريمات (تعديل ملف اللعبة)" />
-            <TextView android:id="@+id/txtFps" style="@style/Hint" android:text="الفريمات الحالية بالملف: —" />
-            <Spinner android:id="@+id/spFps" android:layout_width="match_parent" android:layout_height="48dp" />
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
-                <Button android:id="@+id/btnReadFps" style="@style/BtnOutline" android:text="قراءة" />
-                <Button android:id="@+id/btnApplyFps" style="@style/Btn" android:text="تطبيق" />
-                <Button android:id="@+id/btnRestoreFps" style="@style/BtnOutline" android:text="استرجاع الأصلي" />
-            </LinearLayout>
-            <TextView style="@style/Hint" android:textColor="#FF7043"
-                android:text="⚠ تعديل ملفات اللعبة مخالف لشروط كرافتون وممكن يسبب حظر الحساب. اللعبة لازم تكون مشتغلة مرة وحدة على الأقل، والتطبيق يسكرها قبل التعديل. إذا جهازك ما يتحمل الفريمات العالية، اللعبة ممكن ترجعها تلقائياً." />
-        </LinearLayout>
-
-        <!-- منظور ايباد -->
-        <LinearLayout style="@style/Card">
-            <TextView style="@style/Title" android:text="منظور آيباد" />
-            <TextView android:id="@+id/txtRes" style="@style/Hint" android:text="الدقة: —" />
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
-                <Button android:id="@+id/btnIpad43" style="@style/Btn" android:text="آيباد 4:3" />
-                <Button android:id="@+id/btnIpad1610" style="@style/Btn" android:text="تابلت 16:10" />
-                <Button android:id="@+id/btnResReset" style="@style/BtnOutline" android:text="رجوع للأصل" />
-            </LinearLayout>
+        <!-- بطاقة الربط (تختفي بعد الربط) -->
+        <LinearLayout android:id="@+id/cardConnect" style="@style/Card" android:background="@drawable/card_accent">
+            <TextView style="@style/Title" android:text="خطوة وحدة قبل البدء" />
             <TextView style="@style/Hint"
-                android:text="يغير دقة الشاشة كلها. إذا ما ضغطت «أبقيها» خلال 15 ثانية ترجع تلقائياً. للطوارئ من الكمبيوتر: adb shell wm size reset" />
+                android:text="اربط التطبيق مرة وحدة حتى يكدر يغيّر إعدادات النظام. بدون روت وبدون تطبيقات ثانية، بس تحتاج واي فاي." />
+            <Button android:id="@+id/btnConnect" style="@style/BtnFull" android:text="ربط الآن" />
         </LinearLayout>
 
-        <!-- تردد الشاشة -->
+        <!-- الجهاز والتعزيز السريع -->
         <LinearLayout style="@style/Card">
-            <TextView style="@style/Title" android:text="تردد الشاشة" />
-            <TextView android:id="@+id/txtHz" style="@style/Hint" android:text="الترددات المدعومة: —" />
+            <TextView android:id="@+id/txtDevice" style="@style/Body" android:text="—" />
+            <TextView android:id="@+id/txtTemp" style="@style/Hint" android:layout_marginTop="2dp" android:text="—" />
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:layout_marginVertical="10dp" android:background="#2C2C2C" />
+            <TextView android:id="@+id/txtRec" style="@style/Body" android:textColor="#FFD54F" android:text="—" />
+
+            <Spinner android:id="@+id/spGame" android:layout_width="match_parent"
+                android:layout_height="44dp" android:layout_marginTop="8dp" />
+
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
-                <Button android:id="@+id/btnMaxHz" style="@style/Btn" android:text="إجبار أعلى تردد" />
-                <Button android:id="@+id/btnHzReset" style="@style/BtnOutline" android:text="افتراضي" />
+                <Button android:id="@+id/btnBoost" style="@style/Btn" android:layout_weight="1.4" android:text="⚡ تعزيز سريع" />
+                <Button android:id="@+id/btnLaunch" style="@style/BtnOutline" android:text="▶ تشغيل" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- وضع اللعب -->
-        <LinearLayout style="@style/Card">
-            <TextView style="@style/Title" android:text="وضع اللعب والسلاسة" />
-            <TextView style="@style/Hint"
-                android:text="يسد تطبيقات الخلفية، يطفي الأنيميشن، ويفعّل وضع الأداء للعبة (أندرويد 12+)." />
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
-                <Button android:id="@+id/btnBoostOn" style="@style/Btn" android:text="تشغيل" />
-                <Button android:id="@+id/btnBoostOff" style="@style/BtnOutline" android:text="إيقاف" />
-                <Button android:id="@+id/btnCleanRam" style="@style/BtnOutline" android:text="تنظيف الرام" />
+        <!-- التبويبات -->
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tabs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            android:layout_marginBottom="8dp"
+            app:tabIndicatorColor="#FFB300"
+            app:tabSelectedTextColor="#FFB300"
+            app:tabTextColor="#9E9E9E"
+            xmlns:app="http://schemas.android.com/apk/res-auto" />
+
+        <!-- تبويب الفريمات -->
+        <LinearLayout android:id="@+id/tabFps" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical">
+
+            <LinearLayout android:id="@+id/cardFps" style="@style/Card">
+                <TextView style="@style/Title" android:text="فتح الفريمات" />
+                <TextView android:id="@+id/txtFps" style="@style/Hint" android:text="الحالي بالملف: —" />
+                <Spinner android:id="@+id/spFps" android:layout_width="match_parent" android:layout_height="44dp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <Button android:id="@+id/btnApplyFps" style="@style/Btn" android:text="تطبيق" />
+                    <Button android:id="@+id/btnReadFps" style="@style/BtnOutline" android:text="قراءة" />
+                    <Button android:id="@+id/btnRestoreFps" style="@style/BtnOutline" android:text="استرجاع" />
+                </LinearLayout>
+                <TextView style="@style/Hint" android:textColor="#FF8A65" android:textSize="12sp"
+                    android:text="⚠ يعدّل ملف اللعبة، وممكن يسبب حظر. التطبيق يسكّر اللعبة قبل التعديل وياخذ نسخة احتياطية." />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card">
+                <TextView style="@style/Title" android:text="عداد الفريمات والحرارة" />
+                <TextView style="@style/Hint" android:text="يظهر فوق اللعبة." />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <Button android:id="@+id/btnOverlayOn" style="@style/Btn" android:text="إظهار" />
+                    <Button android:id="@+id/btnOverlayOff" style="@style/BtnOutline" android:text="إخفاء" />
+                </LinearLayout>
             </LinearLayout>
         </LinearLayout>
 
-        <!-- العداد -->
-        <LinearLayout style="@style/Card">
-            <TextView style="@style/Title" android:text="عداد الفريمات" />
-            <TextView style="@style/Hint" android:text="يظهر فوق اللعبة ويقيس فريمات الشاشة الفعلية." />
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
-                <Button android:id="@+id/btnOverlayOn" style="@style/Btn" android:text="إظهار" />
-                <Button android:id="@+id/btnOverlayOff" style="@style/BtnOutline" android:text="إخفاء" />
+        <!-- تبويب الشاشة -->
+        <LinearLayout android:id="@+id/tabScreen" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+
+            <LinearLayout style="@style/Card">
+                <TextView style="@style/Title" android:text="منظور آيباد" />
+                <TextView android:id="@+id/txtRes" style="@style/Hint" android:text="الدقة: —" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <Button android:id="@+id/btnIpad43" style="@style/Btn" android:text="4:3" />
+                    <Button android:id="@+id/btnIpad1610" style="@style/Btn" android:text="16:10" />
+                    <Button android:id="@+id/btnResReset" style="@style/BtnOutline" android:text="الأصلي" />
+                </LinearLayout>
+                <TextView style="@style/Hint" android:textSize="12sp"
+                    android:text="ترجع الدقة تلقائياً إذا ما أكدتها خلال 15 ثانية." />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card">
+                <TextView style="@style/Title" android:text="تردد الشاشة" />
+                <TextView android:id="@+id/txtHz" style="@style/Hint" android:text="—" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <Button android:id="@+id/btnMaxHz" style="@style/Btn" android:text="أعلى تردد" />
+                    <Button android:id="@+id/btnHzReset" style="@style/BtnOutline" android:text="افتراضي" />
+                </LinearLayout>
             </LinearLayout>
         </LinearLayout>
 
+        <!-- تبويب الأداء -->
+        <LinearLayout android:id="@+id/tabPerf" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+
+            <LinearLayout style="@style/Card">
+                <TextView style="@style/Title" android:text="وضع اللعب" />
+                <TextView style="@style/Hint"
+                    android:text="يطفي الأنيميشن، يسد تطبيقات الخلفية، ويفعّل وضع الأداء للعبة." />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <Button android:id="@+id/btnBoostOn" style="@style/Btn" android:text="تشغيل" />
+                    <Button android:id="@+id/btnBoostOff" style="@style/BtnOutline" android:text="إيقاف" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card">
+                <TextView style="@style/Title" android:text="الذاكرة" />
+                <TextView android:id="@+id/txtRam" style="@style/Hint" android:text="—" />
+                <Button android:id="@+id/btnCleanRam" style="@style/BtnFull" android:text="تنظيف الرام" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- السجل -->
         <TextView
             android:id="@+id/txtLog"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:background="@drawable/card_bg"
-            android:fontFamily="monospace"
+            android:maxLines="6"
             android:padding="10dp"
-            android:textColor="#8BC34A"
+            android:textColor="#9CCC65"
             android:textSize="12sp"
-            android:textDirection="ltr" />
+            android:visibility="gone" />
 
-        <TextView style="@style/Hint" android:gravity="center" android:layout_marginTop="10dp"
-            android:text="المهندس حارث خالد — مكتب زيكراكس الهندسي" />
+        <TextView style="@style/Hint" android:gravity="center" android:layout_marginTop="14dp"
+            android:textSize="11sp" android:text="المهندس حارث خالد — مكتب زيكراكس الهندسي" />
     </LinearLayout>
 </ScrollView>
