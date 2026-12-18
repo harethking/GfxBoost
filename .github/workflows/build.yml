@@ -4,11 +4,13 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
       HAS_KS: ${{ secrets.KEYSTORE_BASE64 != '' }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
@@ -18,6 +20,21 @@ jobs:
 
       - name: بناء النسختين (تجريبي)
         run: gradle assembleFullDebug assemblePlayDebug --no-daemon
+
+      - name: تسمية الملفات
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/full/debug/*.apk out/GFX-Booster-full.apk
+          cp app/build/outputs/apk/play/debug/*.apk out/GFX-Booster-play.apk
+
+      - name: نشر Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-${{ github.run_number }}" out/*.apk \
+            --title "GFX بوستر — بناء ${{ github.run_number }}" \
+            --notes "full = النسخة الكاملة (بيها تعديل الفريمات). play = نسخة كوكل بلي." \
+            --latest
 
       - uses: actions/upload-artifact@v4
         with:
